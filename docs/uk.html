@@ -375,6 +375,10 @@ button, input, textarea { font: inherit; color: inherit; }
     display: grid; grid-template-columns: 1fr minmax(340px, 440px); gap: clamp(32px, 6vw, 88px); align-items: start; }
   .cta h2 { font-size: clamp(28px, 3.6vw, 46px); }
   .cta .pitch p { color: var(--dim); line-height: 1.6; margin: 0; font-size: 17px; max-width: 30em; }
+  /* the page for a lead, for those who want the company to pay */
+  .cta .pitch .for-teams { margin-top: 22px; font-size: 15.5px; }
+  .for-teams a { color: var(--green); text-decoration: none; white-space: nowrap; }
+  .for-teams a:hover { text-decoration: underline; }
   .ticket { border: 1px solid var(--line-2); border-radius: 22px; background: var(--panel); overflow: hidden; box-shadow: 0 40px 100px -40px rgba(0,0,0,.8); }
   .ticket .price { padding: 26px 28px 22px; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
   .ticket .price b { font: 700 48px/1 var(--display); letter-spacing: -.03em; }
@@ -694,6 +698,7 @@ button, input, textarea { font: inherit; color: inherit; }
     <div class="pitch">
       <h2>Гільдія не забирає час — <em>вона його повертає.</em></h2>
       <p>Близько 2 годин на тиждень — замість годин на пошук, фільтрацію новин, помилки й навчання не того. Один розвʼязаний робочий кейс може окупити місяці участі. Платиш раз на 4 тижні й щоразу сам вирішуєш, чи воно того варте.</p>
+      <p class="for-teams">Хочеш, щоб гільдію оплатила компанія? <a href="/business/uk.html">Сторінка для керівника →</a></p>
     </div>
     <div class="ticket">
       <div class="price"><b>$50</b><span>за 4 тижні<br><em>менше $2 на день</em></span></div>
@@ -709,7 +714,7 @@ button, input, textarea { font: inherit; color: inherit; }
     </div>
   </section>
 
-  <footer><span>nexttick — гільдія інженерів</span><span><a href="/offer/uk.html">Оферта</a><a href="/privacy/uk.html">Конфіденційність</a><a href="/consent/uk.html">Згода на обробку даних</a><a href="#" data-nt-consent-open>Cookie</a></span></footer>
+  <footer><span>nexttick — гільдія інженерів</span><span><a href="/business/uk.html">Для команд</a><a href="/offer/uk.html">Оферта</a><a href="/privacy/uk.html">Конфіденційність</a><a href="/consent/uk.html">Згода на обробку даних</a><a href="#" data-nt-consent-open>Cookie</a></span></footer>
 </main>
 
 <!-- attribution: tools/build-landing.py renders templates/_partials/analytics/attribution.html here -->
@@ -717,7 +722,7 @@ button, input, textarea { font: inherit; color: inherit; }
 <!-- /attribution -->
 
 <script>
-  const V = {"i18n.uk.js": "5dd5b27675", "i18n.en.js": "b7ffe68353", "guild-api.js": "c3a079acbc", "app.js": "e348d871bf"};
+  const V = {"i18n.uk.js": "53753c22ba", "i18n.en.js": "07f4844e89", "guild-api.js": "c3a079acbc", "app.js": "651995aaf5"};
   // translations → API → page, executed in this order without blocking the parser
   for (const src of [...(LANG === "ru" ? [] : [`i18n.${LANG}.js`]), "guild-api.js", "app.js"])
     document.body.append(Object.assign(document.createElement("script"), { src: "/landing/" + src + "?v=" + V[src], async: false }));

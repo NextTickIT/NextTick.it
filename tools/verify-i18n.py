@@ -12,6 +12,7 @@ LOCALES = ["ru", "uk", "en"]
 # by verify-legal.mjs, not here.
 SURFACES = {
     "home": "",
+    "business": "business/",
     "swe": "swe/",
     "all": "all/",
     "future-proof": "future-proof/",
@@ -71,11 +72,13 @@ for st in load_stubs():
 
 print("== 2) Residue gates ==")
 CYR = re.compile(r'[Ѐ-ӿ]')
+# guild materials keep their Russian titles on every page, marked lang="ru" (the /business assignments): not residue
+RU_MARKED = re.compile(r'<span\b[^>]*(?<![\w-])lang="ru"[^>]*\sdata-i18n-skip\b[^>]*>[^<]*</span>')
 RU_ONLY = re.compile(r'[ёъыэЁЪЫЭ]')
 # en: zero Cyrillic anywhere on the surfaces
 for prefix in SURFACES.values():
     f = surface_file(prefix, "en")
-    s = open(f, encoding="utf-8").read()
+    s = RU_MARKED.sub("", open(f, encoding="utf-8").read())
     hits = CYR.findall(s)
     print(f"  {'OK ' if not hits else 'FAIL'} {f}: {len(hits)} Cyrillic chars")
     if hits:
@@ -83,7 +86,7 @@ for prefix in SURFACES.values():
 # uk: zero Russian-only letters
 for prefix in SURFACES.values():
     f = surface_file(prefix, "uk")
-    s = open(f, encoding="utf-8").read()
+    s = RU_MARKED.sub("", open(f, encoding="utf-8").read())
     hits = RU_ONLY.findall(s)
     print(f"  {'OK ' if not hits else 'FAIL'} {f}: {len(hits)} Russian-only letters")
     if hits:

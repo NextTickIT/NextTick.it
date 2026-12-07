@@ -120,5 +120,7 @@ window.I18N = {
  "Так об этом пишут участники гильдии:": "Here is how guild members put it:",
  "Язык": "Language",
  "Переключить тему": "Toggle theme",
- "Светлая / тёмная тема": "Light / dark theme"
+ "Светлая / тёмная тема": "Light / dark theme",
+ "Хочешь, чтобы гильдию оплатила компания? <a href=\"/business/ru.html\">Страница для руководителя →</a>": "Want your company to pay for the guild? <a href=\"/business/ru.html\">A page for your manager →</a>",
+ "Для команд": "For teams"
 };

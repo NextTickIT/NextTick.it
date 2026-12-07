@@ -1,4 +1,8 @@
 const API = window.GuildAPI;
+// what a page other than the home one (/business) sets before this script: the ids of the ready-made questions it
+// shows, in order, as a still list under the prompt (no sky), and the button whose (translated) text its #join links take
+const PAGE = window.PAGE || {};
+const joinText = (fallback) => (PAGE.joinFrom && $(PAGE.joinFrom)?.textContent.trim()) || t(fallback);
 const $ = (s) => document.querySelector(s);
 /* ── i18n: Russian source text is the key; a missing key falls back to Russian and is listed in I18N_MISSING ── */
 const LANG = window.LANG, I18N = window.I18N || {};
@@ -42,10 +46,10 @@ function renderHint() {
   if (n == null) $("#hint").textContent = "";
   else if (n > 0) {
     const count = `<b>${n} ${plural(n, "вопрос|вопроса|вопросов")}</b>`;
-    $("#hint").innerHTML = featured.length ? t("{count} на сегодня · {where} — без лимита", { count, where: mobile.matches ? t("готовые вопросы ниже") : t("вопросы вокруг") }) : t("{count} на сегодня", { count });
+    $("#hint").innerHTML = featured.length ? t("{count} на сегодня · {where} — без лимита", { count, where: sky && !mobile.matches ? t("вопросы вокруг") : t("готовые вопросы ниже") }) : t("{count} на сегодня", { count });
   } else {
     $("#hint").textContent = "";
-    $("#limit").innerHTML = `<div class="limit"><p>${t("<strong>Свои вопросы на сегодня закончились.</strong><br>Готовые вопросы по-прежнему открываются. Участники гильдии спрашивают без ограничений.")}</p><a class="join" href="#join">${t("Вступить в гильдию")}</a></div>`;
+    $("#limit").innerHTML = `<div class="limit"><p>${t("<strong>Свои вопросы на сегодня закончились.</strong><br>Готовые вопросы по-прежнему открываются. Участники гильдии спрашивают без ограничений.")}</p><a class="join" href="#join">${joinText("Вступить в гильдию")}</a></div>`;
   }
 }
 
@@ -84,7 +88,7 @@ async function answer(q, iter, cached) {
       });
     },
     done: (left) => {
-      el.insertAdjacentHTML("beforeend", `<div class="a-foot"><span>${cached ? t("готовый ответ · лимит не тратится") : left != null && API.LIMIT != null ? t("осталось {left} из {limit} на сегодня", { left, limit: API.LIMIT }) : ""}</span><a class="join" href="#join">${t("Открыть всё в гильдии")}</a></div>`);
+      el.insertAdjacentHTML("beforeend", `<div class="a-foot"><span>${cached ? t("готовый ответ · лимит не тратится") : left != null && API.LIMIT != null ? t("осталось {left} из {limit} на сегодня", { left, limit: API.LIMIT }) : ""}</span><a class="join" href="#join">${joinText("Открыть всё в гильдии")}</a></div>`);
       renderHint();
     },
     limit: () => { el.hidden = true; renderHint(); },
@@ -141,6 +145,7 @@ function makeChip(f, depth) {
 function buildPicks() {
   const picks = $("#picks");
   picks.innerHTML = "";
+  if (PAGE.featured) { picks.append(...featured.map((f) => makeChip(f))); return; }
   if (!mobile.matches) return; // desktop: the questions live in the sky
   const half = Math.ceil(featured.length / 2);
   [featured.slice(0, half), featured.slice(half)].forEach((set, i) => {
@@ -158,6 +163,7 @@ const SHIELD = [".pains .kicker", ".pains h2", ".pains .sec-lede", ".pain", ".he
 let raf;
 function buildSky() {
   cancelAnimationFrame(raf);
+  if (!sky) return;
   sky.innerHTML = "";
   if (mobile.matches) return;
   const W = innerWidth, H = innerHeight;
@@ -216,7 +222,10 @@ function buildSky() {
 }
 function build() { buildPicks(); buildSky(); renderHint(); }
 // ready-made questions and the day's limit come from the guild API
-API.ready.then(() => { featured = API.featured(); build(); mobile.addEventListener("change", build); });
+API.ready.then(() => {
+  featured = API.featured();
+  if (PAGE.featured) featured = PAGE.featured.map((id) => featured.find((f) => f.id === id)).filter(Boolean);
+  build(); mobile.addEventListener("change", build); });
 let lastW = innerWidth;
 addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(window._rs); window._rs = setTimeout(buildSky, 200); });
 
@@ -239,6 +248,7 @@ const TRACKS = [
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 // without the overview a track shows only its name and kicker
 function renderTracks(overview) {
+  if (!$("#tracks")) return;
   $("#tracks").innerHTML = TRACKS.map((tr) => {
     const d = overview?.tracks.find((x) => x.track === tr.id);
     // video titles are Russian on every page
@@ -256,6 +266,7 @@ const EXPERTS = [
 const tname = Object.fromEntries(TRACKS.map((tr) => [tr.id, t(tr.short)]));
 // an expert missing from the overview (or no overview at all) shows no video count
 function renderExperts(overview) {
+  if (!$("#experts-grid")) return;
   $("#experts-grid").innerHTML = EXPERTS.map((x) => {
     const n = overview?.experts.find((e) => e.id === x.id)?.videos;
     const videos = n != null ? `<div><b>${fmt(n)}</b>${t("видео в гильдии")}</div>` : "";
@@ -422,8 +433,12 @@ document.addEventListener("click", (e) => {
   const section = bot?.closest("section[id]")?.id;
   if (bot) track({ event: "join_cta_click", cta_location: CTA_LOCATION[section] || section || "page",
     cta_text: bot.textContent.trim().replace(/\s+/g, " "), link_url: bot.href });
+  // /business: a lead writes to the care bot instead of joining
+  const care = e.target.closest?.('a[href*="t.me/next_tick_care_bot"]');
+  if (care) track({ event: "business_cta_click", cta_location: care.closest("section[id]")?.id || (care.closest("header") ? "header" : "page"),
+    cta_text: care.textContent.trim().replace(/\s+/g, " "), link_url: care.href });
   // the language switch, as _partials/lang-switch.html does it: the choice is remembered and the query (utm_*)
-  // and hash go along
+  // and hash go along to the link's page (/<loc>.html here, /business/<loc>.html on /business)
   const sw = e.target.closest?.(".lang-switch a[data-loc]");
   if (sw && !e.defaultPrevented && e.button === 0 && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) {
     const loc = sw.dataset.loc;
@@ -431,6 +446,6 @@ document.addEventListener("click", (e) => {
     if (loc === LANG) return;
     e.preventDefault();
     track({ event: "lang_switch", from: LANG, to: loc });
-    location.href = "/" + loc + ".html" + location.search + location.hash;
+    location.href = sw.getAttribute("href") + location.search + location.hash;
   }
 });

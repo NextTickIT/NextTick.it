@@ -392,6 +392,10 @@ button, input, textarea { font: inherit; color: inherit; }
     display: grid; grid-template-columns: 1fr minmax(340px, 440px); gap: clamp(32px, 6vw, 88px); align-items: start; }
   .cta h2 { font-size: clamp(28px, 3.6vw, 46px); }
   .cta .pitch p { color: var(--dim); line-height: 1.6; margin: 0; font-size: 17px; max-width: 30em; }
+  /* the page for a lead, for those who want the company to pay */
+  .cta .pitch .for-teams { margin-top: 22px; font-size: 15.5px; }
+  .for-teams a { color: var(--green); text-decoration: none; white-space: nowrap; }
+  .for-teams a:hover { text-decoration: underline; }
   .ticket { border: 1px solid var(--line-2); border-radius: 22px; background: var(--panel); overflow: hidden; box-shadow: 0 40px 100px -40px rgba(0,0,0,.8); }
   .ticket .price { padding: 26px 28px 22px; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
   .ticket .price b { font: 700 48px/1 var(--display); letter-spacing: -.03em; }
@@ -712,6 +716,7 @@ button, input, textarea { font: inherit; color: inherit; }
     <div class="pitch">
       <h2>Гильдия не отнимает время — <em>она его возвращает.</em></h2>
       <p>Около 2 часов в неделю — взамен часов на поиск, фильтрацию новостей, ошибки и обучение не тому. Один решённый рабочий кейс может окупить месяцы участия. Платишь раз в 4 недели и каждый раз сам решаешь, стоит ли оно того.</p>
+      <p class="for-teams">Хочешь, чтобы гильдию оплатила компания? <a href="/business/ru.html">Страница для руководителя →</a></p>
     </div>
     <div class="ticket">
       <div class="price"><b>$50</b><span>за 4 недели<br><em>меньше $2 в день</em></span></div>
@@ -727,7 +732,7 @@ button, input, textarea { font: inherit; color: inherit; }
     </div>
   </section>
 
-  <footer><span>nexttick — гильдия инженеров</span><span><a href="/offer/ru.html">Оферта</a><a href="/privacy/ru.html">Конфиденциальность</a><a href="/consent/ru.html">Согласие на обработку данных</a><a href="#" data-nt-consent-open>Cookie</a></span></footer>
+  <footer><span>nexttick — гильдия инженеров</span><span><a href="/business/ru.html">Для команд</a><a href="/offer/ru.html">Оферта</a><a href="/privacy/ru.html">Конфиденциальность</a><a href="/consent/ru.html">Согласие на обработку данных</a><a href="#" data-nt-consent-open>Cookie</a></span></footer>
 </main>
 
 <!-- attribution: tools/build-landing.py renders templates/_partials/analytics/attribution.html here -->
@@ -735,7 +740,7 @@ button, input, textarea { font: inherit; color: inherit; }
 <!-- /attribution -->
 
 <script>
-  const V = {"i18n.uk.js": "5dd5b27675", "i18n.en.js": "b7ffe68353", "guild-api.js": "c3a079acbc", "app.js": "e348d871bf"};
+  const V = {"i18n.uk.js": "53753c22ba", "i18n.en.js": "07f4844e89", "guild-api.js": "c3a079acbc", "app.js": "651995aaf5"};
   // translations → API → page, executed in this order without blocking the parser
   for (const src of [...(LANG === "ru" ? [] : [`i18n.${LANG}.js`]), "guild-api.js", "app.js"])
     document.body.append(Object.assign(document.createElement("script"), { src: "/landing/" + src + "?v=" + V[src], async: false }));

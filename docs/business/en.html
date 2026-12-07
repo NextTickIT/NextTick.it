@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0b0d0f">
+<meta name="description" content="NextTick for teams: short videos on working with AI, architecture and communication, with an assignment for each on a real work project. About 2 hours a week per person.">
+<title>NextTick for teams — guild of engineers</title>
+<!-- tools/build-landing.py points canonical at each language's own page in its copy -->
+<link rel="canonical" href="https://nexttick.it/business/en.html">
+<link rel="alternate" hreflang="uk" href="https://nexttick.it/business/uk.html">
+<link rel="alternate" hreflang="en" href="https://nexttick.it/business/en.html">
+<link rel="alternate" hreflang="ru" href="https://nexttick.it/business/ru.html">
+<link rel="alternate" hreflang="x-default" href="https://nexttick.it/business/uk.html">
+<!-- link previews; tools/build-landing.py points og:url, og:locale and og:image at the uk/en pages in their copies.
+     og-<lang>.jpg are this page's hero headline and lede rendered at 1200×630: re-render them when those change -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NextTick">
+<meta property="og:title" content="NextTick for teams — guild of engineers">
+<meta property="og:description" content="NextTick for teams: short videos on working with AI, architecture and communication, with an assignment for each on a real work project. About 2 hours a week per person.">
+<meta property="og:url" content="https://nexttick.it/business/en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://nexttick.it/business/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- landing-head: tools/build-landing.py copies templates/landing.html's first script and styles here, after the tags link previews read — edit them there -->
+<script>
+  // uk/en are built with data-lang (tools/build-landing.py); Russian is the source text, i18n.<lang>.js maps it
+  window.LANG = document.documentElement.dataset.lang || "ru";
+  document.documentElement.lang = window.LANG;
+  // the theme every nexttick.it page shares: the saved choice, else the system's; set before paint so it doesn't
+  // flash. The header's toggle is handled here too, so it works before the page's scripts have loaded
+  {
+    let saved;
+    try { saved = localStorage.getItem("theme"); } catch {}
+    const setTheme = (t) => {
+      document.documentElement.dataset.theme = t;
+      document.querySelector('meta[name="theme-color"]').content = t === "light" ? "#ffffff" : "#0b0d0f";
+    };
+    setTheme(saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest?.("#theme-toggle")) return;
+      const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+      setTheme(next);
+      try { localStorage.setItem("theme", next); } catch {}
+      (window.dataLayer = window.dataLayer || []).push({ event: "theme_toggle", theme: next });
+      if (typeof window.gtag === "function") window.gtag("event", "theme_toggle", { theme: next });
+    });
+  }
+  const sub = window.LANG === "en" ? "latin" : "cyrillic";
+  for (const [href, as] of [["/landing/video-poster.webp", "image"], [`/landing/fonts/unbounded-${sub}.woff2`, "font"], [`/assets/fonts/inter-var-${sub}.woff2`, "font"]]) {
+    const l = Object.assign(document.createElement("link"), { rel: "preload", href, as });
+    if (as === "font") { l.type = "font/woff2"; l.crossOrigin = "anonymous"; } else l.fetchPriority = "high";
+    document.head.append(l);
+  }
+</script>
+<style>
+/* Shared tokens — the nexttick.it dark theme, and below it the light one (data-theme="light", set before paint
+   and flipped by the first script, on the header's toggle). */
+@font-face { font-family: "Inter"; src: url(/assets/fonts/inter-var-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+02BB-02BC, U+2000-206F, U+20AC, U+2122, U+2190-21FF; }
+@font-face { font-family: "Inter"; src: url(/assets/fonts/inter-var-cyrillic.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0400-04FF; }
+@font-face { font-family: "JetBrains Mono"; src: url(/assets/fonts/jbmono-var-latin.woff2) format("woff2"); font-weight: 100 800; font-display: swap; unicode-range: U+0000-00FF, U+02BB-02BC, U+2000-206F, U+2190-21FF; }
+@font-face { font-family: "JetBrains Mono"; src: url(/assets/fonts/jbmono-var-cyrillic.woff2) format("woff2"); font-weight: 100 800; font-display: swap; unicode-range: U+0400-04FF; }
+
+:root {
+  color-scheme: dark;
+  --bg: #0b0d0f;
+  --bg-2: #111417;
+  --panel: #15191c;
+  --panel-2: #1c2126;
+  --line: #2a3138;
+  --line-2: #3a444c;
+  --txt: #d6d8da;
+  --dim: #888d92;
+  --muted: #81888d; /* was #5d6469 — lifted to 4.5:1 on --panel-2 for small text */
+  --green: #7ee787;
+  --green-2: #3fb950;
+  --green-hover: #8df29a;
+  --on-green: #07130a; /* text and icons on a green fill */
+  --amber: #e3b341;
+  --cyan: #56d4dd;
+  --magenta: #bc8cff;
+  --red: #ff7b72;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --sans: "Inter", system-ui, sans-serif;
+  /* track accents */
+  --t-agents: var(--amber);
+  --t-comms: var(--cyan);
+  --t-arch: var(--green);
+}
+/* the light palette of the other nexttick.it pages */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-2: #f6f8fa;
+  --panel: #f0f3f6;
+  --panel-2: #e7ecf1;
+  --line: #d4dae0;
+  --line-2: #b6bfc8;
+  --txt: #1f2328;
+  --dim: #59636e;
+  --muted: #656b73;
+  --green: #197a35;
+  --green-2: #116329;
+  --green-hover: #166b2e;
+  --on-green: #ffffff;
+  --amber: #916100;
+  --cyan: #0b7285;
+  --magenta: #7d4dd7;
+  --red: #cf222e;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--txt); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+[data-track="agents"] { --tc: var(--t-agents); }
+[data-track="comms"] { --tc: var(--t-comms); }
+[data-track="arch"] { --tc: var(--t-arch); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+</style>
+<style>
+  /* Unbounded, self-hosted (Google Fonts subsets, variable wght); the fallback is Arial scaled to its
+     metrics, measured from the font files, so the headline keeps its line breaks while the font loads */
+  @font-face { font-family: "Unbounded"; src: url(/landing/fonts/unbounded-cyrillic.woff2) format("woff2"); font-weight: 500 700; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+  @font-face { font-family: "Unbounded"; src: url(/landing/fonts/unbounded-latin.woff2) format("woff2"); font-weight: 500 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Unbounded Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Neue Bold"); font-weight: 700; size-adjust: 117.67%; ascent-override: 84.56%; descent-override: 20.82%; line-gap-override: 0%; }
+  @font-face { font-family: "Unbounded Fallback"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Helvetica Neue"); font-weight: 500; size-adjust: 123.72%; ascent-override: 80.42%; descent-override: 19.8%; line-gap-override: 0%; }
+  :root { --display: "Unbounded", "Unbounded Fallback", var(--sans); --gutter: clamp(16px, 4vw, 40px); --wrap: 1180px; }
+  html { scroll-behavior: smooth; }
+  body { overflow-x: clip; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+
+  /* ── header ───────────────────────────────────────── */
+  /* fixed header: the join button stays on screen the whole way down */
+  .top { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px var(--gutter);
+    transition: padding .25s, background .25s, border-color .25s; border-bottom: 1px solid transparent; }
+  .top.scrolled { padding-top: 12px; padding-bottom: 12px; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: var(--line); }
+  .top .price-hint { font: 400 12px/1.3 var(--mono); color: var(--muted); margin: 0 6px 0 10px; opacity: 0; transition: opacity .25s; white-space: nowrap; }
+  .top .price-hint b { color: var(--txt); font-weight: 500; }
+  .top.scrolled .price-hint { opacity: 1; }
+  section, .answer { scroll-margin-top: 84px; }
+  .top img { height: 26px; display: block; }
+  .top nav { display: flex; gap: 4px; align-items: center; }
+  .top > nav > a:not(.join) { font: 500 14px/1 var(--sans); color: var(--dim); text-decoration: none; padding: 10px 12px; border-radius: 999px; }
+  .top > nav > a:not(.join):hover { color: var(--txt); }
+  /* members who land here instead of the app */
+  .top > nav > a.member { color: var(--txt); border: 1px solid var(--line-2); margin-left: 6px; white-space: nowrap; }
+  .top > nav > a.member:hover { border-color: var(--dim); }
+  .member-m { display: none; }
+  .lang-switch { display: inline-flex; gap: 2px; margin: 0 4px; }
+  .lang-switch a { font: 500 11px/1 var(--mono); letter-spacing: .04em; padding: 6px 7px; border-radius: 6px; color: var(--dim); text-decoration: none; border: 1px solid transparent; transition: color .15s, border-color .15s; }
+  .lang-switch a:hover, html[lang="uk"] .lang-switch [data-loc="uk"], html[lang="en"] .lang-switch [data-loc="en"], html[lang="ru"] .lang-switch [data-loc="ru"] { color: var(--green); border-color: var(--green); }
+  html[lang="uk"] .lang-switch [data-loc="uk"], html[lang="en"] .lang-switch [data-loc="en"], html[lang="ru"] .lang-switch [data-loc="ru"] { pointer-events: none; }
+  .join { font: 600 14px/1 var(--sans); padding: 11px 18px; border-radius: 999px; background: var(--green); color: var(--on-green); text-decoration: none; border: 0; cursor: pointer; display: inline-block; white-space: nowrap; }
+  .join:hover { background: var(--green-hover); }
+  .ghost { font: 600 15px/1 var(--sans); padding: 15px 22px 15px 18px; border-radius: 999px; border: 1px solid var(--line-2); background: color-mix(in srgb, var(--panel) 85%, transparent); color: var(--txt); cursor: pointer; display: inline-flex; align-items: center; gap: 10px; }
+  .ghost:hover { border-color: var(--dim); }
+  .ghost::before { content: ""; border-left: 10px solid var(--green); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+
+  /* ── hero: what the guild is ──────────────────────── */
+  .hero { position: relative; min-height: 100svh; display: grid; align-items: center; padding: 96px 0 72px; }
+  /* ambient questions in strips above and below the copy — a hint of what's discussed inside */
+  /* the sky sticks to the viewport while hero and prompt scroll past it;
+     a question dissolves while it passes over text, video or the prompt.
+     It sits above the content so its chips get the clicks — the layer itself lets them through */
+  .stage { position: relative; isolation: isolate; }
+  .sky { position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; z-index: 2; overflow: hidden; pointer-events: none; }
+  .sky .chip { pointer-events: auto; }
+  .sky .chip.hid { opacity: 0 !important; pointer-events: none; transition-duration: .12s; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+  .eyebrow b { color: var(--green); font-weight: 500; }
+  h1 { font: 700 clamp(32px, 3.7vw, 54px)/1.05 var(--display); letter-spacing: -.035em; margin: 0 0 22px; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--green); }
+  .hero .lede { font-size: clamp(16px, 1.6vw, 19px); line-height: 1.55; color: var(--dim); margin: 0 0 30px; max-width: 30em; }
+  .hero .lede strong { color: var(--txt); font-weight: 550; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .actions .join { font-size: 15px; padding: 16px 24px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  html[lang="ru"] .lang-note { display: none; }
+  .lang-note { margin: 18px 0 0; font: 400 13px/1.5 var(--mono); color: var(--muted); }
+  .sec-lede + .lang-note { margin: -24px 0 24px; }
+
+  .chip { position: absolute; left: 0; top: 0; white-space: nowrap; cursor: pointer;
+    font: 450 15px/1.2 var(--sans); color: var(--txt);
+    padding: 9px 14px 9px 12px; border-radius: 999px; border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 80%, transparent); will-change: transform;
+    transition: opacity .3s, filter .3s, border-color .2s, background .2s, box-shadow .3s; }
+  .chip::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--tc); margin-right: 9px; vertical-align: 2px; }
+  .chip[data-depth="0"] { opacity: .25; filter: blur(1.6px); font-size: 13px; }
+  .chip[data-q]::after { content: attr(data-q); }
+  .chip[data-depth="1"] { opacity: .45; filter: blur(.6px); }
+  .chip[data-depth="2"] { opacity: .7; }
+  .chip:hover, .chip:focus-visible { opacity: 1; filter: none; border-color: var(--tc); background: var(--panel-2); z-index: 5; }
+  .chip.fired { opacity: 1; filter: none; border-color: var(--tc); box-shadow: 0 0 0 6px color-mix(in srgb, var(--tc) 18%, transparent); }
+
+  .video { position: relative; aspect-ratio: 16/9; border-radius: 22px; overflow: hidden; border: 1px solid var(--line-2); background: #000 url(/landing/video-poster.webp) center/cover; /* a frame of the intro at 0:17.5 */ cursor: pointer; box-shadow: 0 40px 100px -30px rgba(0,0,0,.9); }
+  .video::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,.65)); }
+  /* the play button sits on the background left of the face in the poster, not on it */
+  .video .play { position: absolute; left: 27%; top: 50%; translate: -50% -50%; width: 76px; height: 76px; border-radius: 50%; background: var(--green); display: grid; place-items: center; transition: transform .2s; box-shadow: 0 0 0 10px color-mix(in srgb, var(--green) 15%, transparent); }
+  .video .play::after { content: ""; border-left: 22px solid var(--on-green); border-top: 14px solid transparent; border-bottom: 14px solid transparent; margin-left: 6px; }
+  .video:hover .play { transform: scale(1.06); }
+  .video .cap { position: absolute; left: 20px; bottom: 16px; right: 20px; display: flex; justify-content: space-between; gap: 12px; font: 500 13px var(--mono); color: #fff; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  /* ── pains: custdev numbers and verbatim quotes ──── */
+  .pains { padding: clamp(72px, 10vw, 120px) 0 0; }
+  .pain-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .pain { margin: 0; padding: 22px; border: 1px solid var(--line); border-radius: 20px; background: var(--bg-2); display: flex; flex-direction: column; }
+  .pain b { font: 700 40px/1 var(--display); letter-spacing: -.03em; color: var(--green); }
+  .pain span { font: 500 12px/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--dim); margin: 8px 0 16px; }
+  .pain blockquote { margin: 0; font-size: 16px; line-height: 1.55; color: var(--txt); }
+
+  /* ── ask: the prompt, second screen ───────────────── */
+  .ask-sec { min-height: 100svh; padding: clamp(96px, 12vh, 140px) 0 clamp(64px, 10vh, 120px); text-align: center; display: flex; flex-direction: column; justify-content: center; }
+  .ask-sec h2 { margin-inline: auto; }
+  .ask-sec .sec-lede { margin-inline: auto; }
+  .ask-box { width: 100%; max-width: 780px; margin: 0 auto; text-align: left; }
+  .ask { position: relative; display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 22px;
+    border-radius: 20px; border: 1px solid var(--line-2); background: var(--panel);
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,.7); transition: border-color .2s, box-shadow .2s; }
+  .ask:focus-within { border-color: color-mix(in srgb, var(--green) 55%, var(--line-2)); box-shadow: 0 30px 80px -20px rgba(0,0,0,.7), 0 0 0 4px color-mix(in srgb, var(--green) 8%, transparent); }
+  .ask input { flex: 1; min-width: 0; border: 0; background: none; outline: none; font-size: 18px; padding: 14px 0; text-overflow: ellipsis; }
+  .ask input::placeholder { color: var(--muted); }
+  .ask button { flex: none; width: 48px; height: 48px; border-radius: 14px; border: 0; background: var(--green); color: var(--on-green); cursor: pointer; display: grid; place-items: center; }
+  .ask button:disabled { background: var(--panel-2); color: var(--muted); cursor: default; }
+  .hint { margin-top: 14px; font: 400 13px/1.5 var(--mono); color: var(--muted); text-align: center; }
+  .hint b { color: var(--dim); font-weight: 500; }
+  /* ready-made questions: calm, readable, all visible */
+  .picks { display: none; }
+  .picks .chip { position: static; opacity: 1; filter: none; font-size: 14.5px; transform: none; }
+  .picks .chip:hover { background: var(--panel-2); }
+
+  .answer { text-align: left; margin-top: 26px; border: 1px solid var(--line); border-radius: 20px; background: var(--bg-2); overflow: hidden; animation: rise .45s cubic-bezier(.2,.8,.2,1); }
+  .answer[hidden] { display: none; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+  .a-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 16px 22px; border-bottom: 1px solid var(--line); font: 500 12px/1.3 var(--mono); color: var(--dim); }
+  .a-head .q { color: var(--txt); font: 600 15px/1.35 var(--sans); }
+  .a-body { padding: 20px 22px 6px; font-size: 17px; line-height: 1.65; }
+  .a-body.typing::after { content: ""; display: inline-block; width: 8px; height: 1.05em; margin-left: 2px; vertical-align: -3px; background: var(--green); animation: blink 1s steps(1) infinite; }
+  .a-body .wait { color: var(--muted); font: 400 14px var(--mono); }
+  @keyframes blink { 50% { opacity: 0; } }
+  .src-lang { margin: 0; padding: 0 22px 8px; font-size: 14px; line-height: 1.45; color: var(--dim); }
+  .src-h { padding: 18px 22px 8px; font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .srcs { list-style: none; margin: 0; padding: 0 10px 10px; }
+  .src a { display: grid; grid-template-columns: 36px 1fr auto; gap: 14px; align-items: center; padding: 12px; border-radius: 12px; text-decoration: none; animation: rise .35s backwards; }
+  .src a:hover { background: var(--panel); }
+  .ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--tc) 12%, transparent); color: var(--tc); flex: none; }
+  .src .t { font-weight: 550; line-height: 1.35; }
+  .src .m { font: 400 12px/1.4 var(--mono); color: var(--dim); margin-top: 3px; }
+  .src .go { font: 500 16px/1 var(--mono); color: var(--muted); }
+  .src a:hover .go { color: var(--green); }
+  .a-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 22px; border-top: 1px solid var(--line); font: 400 12px/1.4 var(--mono); color: var(--muted); }
+  .a-foot .join { font-size: 13px; padding: 9px 14px; }
+  .limit { margin-top: 18px; padding: 18px 20px; border-radius: 16px; border: 1px dashed var(--line-2); text-align: left; display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .limit p { margin: 0; color: var(--dim); line-height: 1.5; }
+  .limit strong { color: var(--txt); }
+
+  /* ── sections ─────────────────────────────────────── */
+  .sec { padding: clamp(72px, 10vw, 128px) 0 0; }
+  .kicker { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--green); margin-bottom: 18px; }
+  h2 { font: 700 clamp(28px, 4vw, 48px)/1.05 var(--display); letter-spacing: -.03em; margin: 0 0 16px; text-wrap: balance; }
+  h2 em { font-style: normal; color: var(--green); }
+  .sec-lede { color: var(--dim); font-size: clamp(16px, 1.8vw, 18px); line-height: 1.6; max-width: 36em; margin: 0 0 36px; }
+
+  .facts { list-style: none; margin: 0 0 32px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .facts li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; }
+  .facts .ic { width: 44px; height: 44px; border-radius: 12px; --tc: var(--green); font: 700 14px/1 var(--display); }
+  .facts b { display: block; font-weight: 600; font-size: 17px; margin-bottom: 3px; }
+  .facts span { color: var(--dim); line-height: 1.5; }
+
+  .tracks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .track { border: 1px solid var(--line); border-radius: 20px; padding: 22px; background: var(--bg-2); display: flex; flex-direction: column; }
+  .track h3 { margin: 0 0 4px; font: 600 18px/1.2 var(--sans); display: flex; align-items: center; gap: 10px; }
+  .track h3::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--tc); }
+  .track .k { font: 400 12px/1.4 var(--mono); color: var(--dim); margin-bottom: 18px; }
+  .track ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .ep a { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: center; padding: 8px; margin: 0 -8px; border-radius: 12px; text-decoration: none; }
+  .ep a:hover { background: var(--panel); }
+  .ep .ic { width: 30px; height: 30px; border-radius: 8px; }
+  .ep .t { font-size: 14.5px; line-height: 1.35; }
+  .ep .m { display: block; font: 400 11px/1.6 var(--mono); color: var(--muted); }
+  .ep.new .m { color: var(--tc); }
+  .track .more { margin-top: auto; padding-top: 16px; font: 500 12px var(--mono); color: var(--tc); }
+
+  .month-extra { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .month-extra li { padding: 18px 22px; border: 1px dashed var(--line-2); border-radius: 16px; color: var(--dim); line-height: 1.5; font-size: 15px; }
+  .month-extra b { display: block; color: var(--green); font: 600 15px/1.3 var(--sans); margin-bottom: 4px; }
+  .note { margin: 18px 0 0; font: 400 13px/1.5 var(--mono); color: var(--muted); }
+  .after { margin-top: clamp(48px, 7vw, 80px); }
+  .after h3 { font: 700 clamp(22px, 2.6vw, 32px)/1.15 var(--display); letter-spacing: -.02em; margin: 0 0 10px; }
+  .after-head p { color: var(--dim); font-size: 17px; line-height: 1.55; margin: 0 0 22px; }
+  .signals { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 32px; }
+  .signals li { display: grid; grid-template-columns: 28px 1fr; gap: 14px; padding: 18px 0; border-top: 1px solid var(--line); font-size: 18px; line-height: 1.5; }
+  .signals li::before { content: "↗"; font: 700 18px/1.5 var(--display); color: var(--green); }
+  .signals .rv { white-space: pre-line; min-width: 0; overflow-wrap: anywhere; }
+  .rv-tr { position: relative; display: inline-block; margin-left: 2px; color: var(--green); font-size: .75em; line-height: 1; vertical-align: super; cursor: help; }
+  .rv-tr::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 6px); translate: -50% 0; width: max-content; max-width: min(240px, 70vw); padding: 6px 10px; border-radius: 8px; background: var(--panel-2); border: 1px solid var(--line-2); color: var(--txt); font: 400 12px/1.4 var(--mono); white-space: normal; text-align: center; opacity: 0; visibility: hidden; pointer-events: none; z-index: 5; }
+  .rv-tr:hover::after, .rv-tr:focus::after { opacity: 1; visibility: visible; }
+  .rv-tr:focus { outline: none; }
+  @media (hover: none) { .rv-tr { cursor: pointer; } }
+  .rv-tr:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 2px; }
+  .rv-by { display: block; margin-top: 6px; color: var(--muted); font-size: 14px; }
+  /* member reviews play as a chat feed (app.js adds .feed/.chat and wraps the list in .rv-feed): the window keeps
+     one height, a new bubble arrives at the bottom and the oldest fades out at the top; the static paraphrase
+     fallback stays a flat list */
+  .after.feed { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .after.feed .after-head p { margin: 0; }
+  .rv-feed { position: relative; border: 1px solid var(--line); border-radius: 22px; background: var(--bg-2); }
+  /* the top 52px are fully faded: the pause button sits there over nothing */
+  .rv-win { position: relative; height: 540px; overflow: hidden; border-radius: inherit;
+    -webkit-mask: linear-gradient(transparent 52px, #000 160px); mask: linear-gradient(transparent 52px, #000 160px); }
+  .rv-feed.short .rv-win { height: auto; -webkit-mask: none; mask: none; }
+  .signals.chat { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 16px; padding: 24px 24px 22px;
+    transition: transform .9s cubic-bezier(.4,0,.2,1); }
+  .rv-feed.short .signals.chat { position: static; }
+  .signals.chat li { display: flex; align-items: flex-end; gap: 14px; padding: 0; border: 0; font-size: 16px; line-height: 1.55;
+    transform-origin: 0 100%; animation: bubble .55s cubic-bezier(.2,.8,.2,1) both paused; animation-delay: calc(var(--i, 0) * 140ms); }
+  .signals.chat.in li { animation-play-state: running; }
+  @media (prefers-reduced-motion: reduce) { .signals.chat li { animation: none; } }
+  @keyframes bubble { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+  .signals.chat li::before { content: none; }
+  .signals.chat .av { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font: 600 15px/1 var(--display); color: var(--ac, var(--muted));
+    background: color-mix(in srgb, var(--ac, var(--muted)) 17%, var(--panel)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ac, var(--muted)) 30%, transparent); }
+  .signals.chat .rv { position: relative; max-width: 100%; padding: 11px 15px 12px; border-radius: 18px 18px 18px 0; background: var(--panel-2); color: var(--txt); }
+  .signals.chat .rv::before { content: ""; position: absolute; left: -11px; bottom: 0; width: 12px; height: 14px; background: inherit;
+    -webkit-mask: radial-gradient(14px 14px at 0 0, transparent 13.5px, #000 14px); mask: radial-gradient(14px 14px at 0 0, transparent 13.5px, #000 14px); }
+  /* inside the feed window the translation note opens towards the room it has (app.js sets data-x/data-y) */
+  .signals.chat .rv-tr::after { left: -4px; translate: none; }
+  .signals.chat .rv-tr[data-x="l"]::after { left: auto; right: -4px; }
+  .signals.chat .rv-tr[data-y="b"]::after { bottom: auto; top: calc(100% + 6px); }
+  .rv-pause { position: absolute; top: 12px; right: 12px; z-index: 2; width: 34px; height: 34px; padding: 0; border-radius: 50%; border: 1px solid var(--line-2);
+    background: var(--panel); color: var(--dim); display: grid; place-items: center; cursor: pointer; }
+  .rv-pause:hover { color: var(--txt); border-color: var(--muted); }
+  .rv-pause[aria-pressed="true"] { color: var(--green); }
+  .track .series { font: 500 12px/1.4 var(--mono); color: var(--dim); margin: -12px 0 16px; }
+  .formats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .fmt { border-top: 2px solid var(--line-2); padding-top: 18px; }
+  .fmt h3 { margin: 0 0 8px; font: 600 17px/1.25 var(--sans); }
+  .fmt p { margin: 0; color: var(--dim); line-height: 1.55; font-size: 15px; }
+  .fmt .when { display: block; margin-top: 12px; font: 400 12px var(--mono); color: var(--muted); }
+
+  .experts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  /* coming soon: visible, but says only what is true */
+  .ex.soon { border-style: dashed; border-color: var(--line-2); background: none; }
+  .ex.soon .ph { display: grid; place-items: center; border-style: dashed; color: var(--amber); font: 500 30px/1 var(--display); }
+  .ex.soon .role { color: var(--amber); }
+  .ex { border: 1px solid var(--line); border-radius: 20px; padding: 24px; background: var(--bg-2); display: flex; flex-direction: column; gap: 16px; }
+  .ex-top { display: flex; gap: 16px; align-items: center; }
+  .ex img, .ex .ph { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex: none; border: 1px solid var(--line-2); }
+  .ex .nm { font: 600 18px/1.2 var(--sans); }
+  .ex .role { font: 500 12.5px/1.4 var(--mono); color: var(--green); margin-top: 4px; }
+  .ex p { margin: 0; color: var(--dim); line-height: 1.55; font-size: 15px; }
+  .ex .stat { margin-top: auto; display: flex; gap: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .ex .stat div { font: 400 12px/1.4 var(--mono); color: var(--muted); }
+  .ex .stat b { display: block; font: 700 22px/1.1 var(--display); color: var(--txt); margin-bottom: 2px; }
+  .ex .tr { display: flex; gap: 6px; flex-wrap: wrap; }
+  .ex .tr span { font: 500 11px/1 var(--mono); padding: 6px 8px; border-radius: 6px; color: var(--tc); background: color-mix(in srgb, var(--tc) 10%, transparent); }
+
+  /* cta: pitch on the left, a "ticket" with price and what's inside on the right */
+  .cta { margin: clamp(72px, 10vw, 128px) 0 0; padding-top: clamp(40px, 6vw, 64px); border-top: 1px solid var(--line);
+    display: grid; grid-template-columns: 1fr minmax(340px, 440px); gap: clamp(32px, 6vw, 88px); align-items: start; }
+  .cta h2 { font-size: clamp(28px, 3.6vw, 46px); }
+  .cta .pitch p { color: var(--dim); line-height: 1.6; margin: 0; font-size: 17px; max-width: 30em; }
+  /* the page for a lead, for those who want the company to pay */
+  .cta .pitch .for-teams { margin-top: 22px; font-size: 15.5px; }
+  .for-teams a { color: var(--green); text-decoration: none; white-space: nowrap; }
+  .for-teams a:hover { text-decoration: underline; }
+  .ticket { border: 1px solid var(--line-2); border-radius: 22px; background: var(--panel); overflow: hidden; box-shadow: 0 40px 100px -40px rgba(0,0,0,.8); }
+  .ticket .price { padding: 26px 28px 22px; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .ticket .price b { font: 700 48px/1 var(--display); letter-spacing: -.03em; }
+  .ticket .price span { font: 400 13px/1.4 var(--mono); color: var(--dim); }
+  .ticket .price em { font-style: normal; color: var(--green); }
+  .ticket .tear { position: relative; height: 0; border-top: 2px dashed var(--line-2); margin: 0 18px; }
+  .ticket .tear::before, .ticket .tear::after { content: ""; position: absolute; top: -12px; width: 22px; height: 22px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line-2); }
+  .ticket .tear::before { left: -30px; } .ticket .tear::after { right: -30px; }
+  .ticket ul { list-style: none; margin: 0; padding: 22px 28px 6px; display: grid; gap: 12px; }
+  .ticket li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; line-height: 1.45; font-size: 15.5px; }
+  .ticket li::before { content: ""; width: 18px; height: 18px; margin-top: 2px; border-radius: 6px; background: color-mix(in srgb, var(--green) 14%, transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%237ee787' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 6.2 2.3 2.3 4.7-5'/%3E%3C/svg%3E") center no-repeat; }
+  .ticket li small { display: block; font: 400 12px/1.5 var(--mono); color: var(--muted); }
+  .ticket li.hl { color: var(--green); }
+  .ticket .buy { padding: 20px 28px 26px; display: grid; gap: 10px; text-align: center; }
+  .ticket .buy .join { padding: 16px; font-size: 16px; border-radius: 14px; }
+  .ticket .buy small { font: 400 12px var(--mono); color: var(--muted); }
+  footer { padding: 48px 0 100px; font: 400 12px var(--mono); color: var(--muted); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { display: inline-block; padding: 6px 0; color: var(--dim); text-decoration: none; margin-left: 16px; } /* 24px+ tap targets */
+  /* theme toggle: beside the languages and in their style; the icon is the theme it switches to */
+  .theme-toggle { display: inline-grid; place-items: center; width: 30px; height: 25px; padding: 0; border-radius: 6px; border: 1px solid transparent; background: none; color: var(--dim); cursor: pointer; transition: color .15s, border-color .15s; }
+  @media (hover: hover) { .theme-toggle:hover { color: var(--green); border-color: var(--green); } } /* a tapped toggle would stay lit on phones */
+  .theme-toggle svg { width: 14px; height: 14px; pointer-events: none; }
+  .theme-toggle .tt-moon, [data-theme="light"] .theme-toggle .tt-sun { display: none; }
+  [data-theme="light"] .theme-toggle .tt-moon { display: block; }
+  /* light theme: the dark page's deep shadows read as smudges on white, and the ticket's check takes the darker green */
+  [data-theme="light"] .video { box-shadow: 0 30px 70px -30px rgba(31,35,40,.35); }
+  [data-theme="light"] .ask, [data-theme="light"] .ticket { box-shadow: 0 24px 60px -28px rgba(31,35,40,.25); }
+  [data-theme="light"] .ask:focus-within { box-shadow: 0 24px 60px -28px rgba(31,35,40,.25), 0 0 0 4px color-mix(in srgb, var(--green) 12%, transparent); }
+  /* the track tags' 11px text and the review avatars' initials keep 4.5:1 on fainter tints */
+  [data-theme="light"] .ex .tr span { background: color-mix(in srgb, var(--tc) 7%, transparent); }
+  [data-theme="light"] .signals.chat .av { background: color-mix(in srgb, var(--ac, var(--muted)) 10%, var(--bg)); }
+  /* the poster doesn't change with the theme, so neither does the play button on it */
+  [data-theme="light"] .video .play { --green: #7ee787; --on-green: #07130a; }
+  [data-theme="light"] .ticket li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%23197a35' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 6.2 2.3 2.3 4.7-5'/%3E%3C/svg%3E"); }
+
+  /* ── tablet ───────────────────────────────────────── */
+  @media (max-width: 1000px) {
+    .hero { min-height: 0; padding-top: 110px; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero .lede { max-width: none; }
+    .facts { grid-template-columns: 1fr; }
+    .pain-grid { grid-template-columns: repeat(2, 1fr); }
+    .month-extra { grid-template-columns: 1fr; }
+    .formats { grid-template-columns: repeat(2, 1fr); gap: 28px 20px; }
+    .experts { grid-template-columns: repeat(2, 1fr); }
+    .cta { grid-template-columns: 1fr; }
+    .ticket { max-width: 520px; }
+    .after.feed { display: block; }
+    .after.feed .after-head p { margin-bottom: 22px; }
+    .rv-feed { max-width: 680px; }
+  }
+
+  /* ── phone ────────────────────────────────────────── */
+  @media (max-width: 720px) {
+    .top { padding: 14px 16px; }
+    .top.scrolled { padding-top: 10px; padding-bottom: 10px; }
+    .top .price-hint { margin-left: 0; }
+    .top > nav > a:not(.join) { display: none; }
+    /* the header has no room for it: on phones the hero opens with it */
+    .member-m { display: inline-flex; align-items: center; min-height: 44px; font: 500 14px/1 var(--sans); color: var(--txt); text-decoration: none; }
+    .member-m::after { content: "→"; color: var(--green); margin-left: 8px; }
+    /* ≥44×44 touch targets */
+    .lang-switch a { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 8px; }
+    .theme-toggle { width: 44px; height: 44px; }
+    .join { padding: 10px 16px; }
+
+    .hero { padding: 84px 0 0; }
+    .sky { display: none; }
+    .eyebrow { font-size: 11px; }
+    h1 { margin: 16px 0 14px; letter-spacing: -.03em; }
+    .hero .lede { margin-bottom: 22px; }
+    /* the two buttons share a row, equal where they can be, while each fits on one line; on narrower phones they
+       stack, both full width */
+    .actions .join, .actions .ghost { flex: 1 1 0; min-width: max-content; justify-content: center; text-align: center; padding: 14px 12px; font-size: 15px; }
+    .video { border-radius: 16px; }
+    .video .play { width: 60px; height: 60px; }
+    .video .cap { left: 14px; right: 14px; bottom: 12px; }
+
+    .ask-sec { text-align: left; padding: 64px 0 0; min-height: 0; display: block; }
+    .ask { padding: 6px 6px 6px 16px; border-radius: 16px; }
+    .ask input { font-size: 16px; padding: 12px 0; }
+    .ask button { width: 44px; height: 44px; border-radius: 12px; }
+    .hint { font-size: 12px; text-align: left; }
+    /* ready-made questions become two slow rails */
+    .picks { display: grid; gap: 8px; margin: 18px -16px 0; max-width: none; justify-content: stretch;
+      -webkit-mask: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent); mask: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent); }
+    .rail { overflow: hidden; }
+    .row { display: flex; gap: 8px; width: max-content; padding: 0 16px; animation: slide var(--dur) linear infinite; }
+    .rail:nth-child(2) .row { animation-direction: reverse; }
+    .rail:hover .row, .rail:focus-within .row { animation-play-state: paused; }
+    @keyframes slide { to { transform: translateX(-50%); } }
+    .picks .chip { font-size: 14px; padding: 8px 12px 8px 10px; }
+
+    .answer { margin: 18px 0 0; border-radius: 16px; }
+    .a-head { flex-direction: column; gap: 4px; padding: 14px 16px; }
+    .a-body { padding: 16px 16px 4px; font-size: 16px; }
+    .src-h { padding: 16px 16px 6px; }
+    .src-lang { padding: 0 16px 6px; }
+    .srcs { padding: 0 4px 8px; }
+    .src a { grid-template-columns: 32px 1fr; gap: 12px; padding: 10px 12px; }
+    .src .ic { width: 32px; height: 32px; }
+    .src .go { display: none; }
+    .a-foot { padding: 14px 16px; }
+
+    .sec { padding-top: 64px; }
+    .tracks, .formats, .experts, .pain-grid, .signals { grid-template-columns: 1fr; }
+    .pains { padding-top: 64px; }
+    .signals li { font-size: 16px; }
+    .rv-feed { border: 0; border-radius: 0; background: none; }
+    .rv-win { height: 480px; }
+    .signals.chat { padding: 0 0 4px; gap: 14px; }
+    .signals.chat li { gap: 12px; font-size: 15.5px; }
+    .signals.chat .av { width: 32px; height: 32px; font-size: 14px; }
+    .rv-pause { top: 0; right: 0; }
+    .tracks { gap: 12px; }
+    .track { padding: 18px; border-radius: 16px; }
+    .formats { gap: 22px; }
+    .ex { padding: 20px; border-radius: 16px; }
+    .cta { gap: 28px; }
+    .ticket .price, .ticket ul, .ticket .buy { padding-left: 20px; padding-right: 20px; }
+    .ticket .price b { font-size: 40px; }
+    footer { padding-bottom: 110px; }
+    footer a { margin: 0 16px 0 0; }
+  }
+  /* narrow phones: the header keeps logo, theme, languages and the join button; the price is in the ticket below */
+  @media (max-width: 440px) { .top .price-hint { display: none; } }
+  /* the narrowest phones (320–374px): languages, theme and join still fit in one row — the targets keep 44px of height */
+  @media (max-width: 374px) { .lang-switch a { min-width: 34px; padding: 0 6px; } .theme-toggle { width: 34px; } .join { padding: 10px 12px; } }
+  /* tablets: the "already a member?" link takes the price's room in the header, and below 800px the section links' too */
+  @media (min-width: 721px) and (max-width: 1000px) { .top .price-hint { display: none; } }
+  @media (min-width: 721px) and (max-width: 800px) { .top > nav > a:not(.join, .member) { display: none; } }
+  @media (max-width: 720px) and (prefers-reduced-motion: reduce) { .rail { overflow-x: auto; } .row { animation: none; } }
+</style>
+<!-- /landing-head -->
+<style>
+  /* /business — what the landing's styles above don't have */
+  .ask-sec { min-height: 0; display: block; padding: clamp(72px, 10vw, 128px) 0 0; }
+
+  /* the middle of the job goes to the agent, the two ends stay */
+  .ends { display: grid; grid-template-columns: 1fr minmax(160px, .55fr) 1fr; gap: 16px; margin: 4px 0 28px; }
+  .end { border: 1px solid var(--line); border-top: 3px solid var(--tc); border-radius: 20px; padding: 22px; background: var(--bg-2); display: flex; flex-direction: column; gap: 10px; }
+  .end h3 { margin: 0; font: 600 19px/1.25 var(--sans); }
+  .end p { margin: 0; color: var(--dim); line-height: 1.55; font-size: 15.5px; }
+  .tr { display: flex; gap: 6px; flex-wrap: wrap; }
+  .end .tr { margin-top: auto; padding-top: 8px; }
+  .tr span { font: 500 11px/1 var(--mono); padding: 6px 8px; border-radius: 6px; color: var(--tc); background: color-mix(in srgb, var(--tc) 10%, transparent); }
+  .mid { border: 1px dashed var(--line-2); border-radius: 20px; padding: 18px; display: grid; place-content: center; gap: 8px; text-align: center; }
+  .mid b { font: 500 14px/1.45 var(--mono); color: var(--dim); }
+  .mid span { font: 400 12.5px/1.45 var(--mono); color: var(--muted); }
+  .sec-tail { color: var(--dim); font-size: 17px; line-height: 1.6; max-width: 46em; margin: 0; }
+
+  /* what the team lacks: one row per track */
+  .gaps { border-bottom: 1px solid var(--line); }
+  .gap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(24px, 5vw, 72px); padding: 32px 0; border-top: 1px solid var(--line); }
+  .gap h3 { margin: 0 0 16px; font: 700 clamp(20px, 2.2vw, 26px)/1.2 var(--display); letter-spacing: -.02em; display: flex; gap: 12px; align-items: baseline; }
+  .gap h3::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--tc); translate: 0 -3px; }
+  .in-guild { margin: 0; color: var(--dim); line-height: 1.55; font-size: 15.5px; border-left: 2px solid var(--tc); padding-left: 14px; }
+  .in-guild b { color: var(--txt); font-weight: 600; }
+  .gap ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .gap li { position: relative; padding-left: 24px; font-size: 16.5px; line-height: 1.55; }
+  .gap li::before { content: "—"; position: absolute; left: 0; color: var(--tc); }
+
+  /* ready-made questions: a still list under the prompt, on every screen */
+  .picks-wrap { max-width: 900px; margin: 26px auto 0; }
+  .picks-wrap:has(.picks:empty) { display: none; }
+  .picks-h { margin: 0 0 12px; font: 400 13px/1.5 var(--mono); color: var(--muted); }
+  .picks.static { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0; -webkit-mask: none; mask: none; }
+  /* a long question wraps instead of widening a phone's page */
+  .picks.static .chip { white-space: normal; max-width: 100%; text-align: left; }
+
+  /* the guild in the engineer's assistant */
+  .mcp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 28px; }
+  .private { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; max-width: 760px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--bg-2); }
+  .private .ic { width: 44px; height: 44px; border-radius: 12px; --tc: var(--green); }
+  .private h3 { margin: 0 0 6px; font: 600 17px/1.3 var(--sans); }
+  .private p { margin: 0; color: var(--dim); line-height: 1.55; }
+
+  /* real assignments; the material's title stays Russian on every page */
+  .tasks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .tasks a { height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg-2); text-decoration: none; transition: border-color .2s; }
+  .tasks a:hover { border-color: var(--tc); }
+  .tasks .tk { display: flex; gap: 6px 12px; align-items: baseline; flex-wrap: wrap; font: 500 12.5px/1.4 var(--mono); }
+  .tasks .tn { color: var(--tc); }
+  .tasks .tt { color: var(--muted); }
+  .tasks .tt::after { content: " ↗"; }
+  .tasks .td { font-size: 16.5px; line-height: 1.5; color: var(--txt); }
+  .seen { list-style: none; margin: 0 0 22px; padding: 0; }
+  .seen li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 17px; line-height: 1.5; }
+  .seen li::before { content: "↗"; font: 700 17px/1.5 var(--display); color: var(--green); }
+  .after:not(.feed) .feed-cap { display: none; }
+
+  /* what the lead sees */
+  .lead { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+  .sees { list-style: none; margin: 8px 0 24px; padding: 0; display: grid; gap: 12px; }
+  .sees li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; font-size: 17.5px; line-height: 1.5; }
+  .sees li::before { content: ""; width: 18px; height: 18px; margin-top: 3px; border-radius: 6px; background: color-mix(in srgb, var(--green) 14%, transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%237ee787' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 6.2 2.3 2.3 4.7-5'/%3E%3C/svg%3E") center no-repeat; }
+  [data-theme="light"] .sees li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%23197a35' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 6.2 2.3 2.3 4.7-5'/%3E%3C/svg%3E"); }
+  .unseen { margin: 0; padding: 18px 20px; border-radius: 16px; border: 1px dashed var(--line-2); color: var(--dim); line-height: 1.6; }
+  .unseen b { color: var(--txt); font-weight: 600; }
+  /* a sketch of the report: a person per row, the last releases per column, coloured by track */
+  .dash { margin: 0; padding: 22px; border: 1px solid var(--line-2); border-radius: 22px; background: var(--panel); display: grid; gap: 10px; box-shadow: 0 40px 100px -40px rgba(0,0,0,.8); }
+  [data-theme="light"] .dash { box-shadow: 0 24px 60px -28px rgba(31,35,40,.25); }
+  .dash-t { font: 500 12px/1.4 var(--mono); color: var(--dim); margin-bottom: 4px; }
+  .dash-row { display: grid; grid-template-columns: 32px repeat(6, 1fr); gap: 8px; align-items: center; }
+  .dash-row > :nth-child(3n+2) { --tc: var(--t-agents); }
+  .dash-row > :nth-child(3n+3) { --tc: var(--t-arch); }
+  .dash-row > :nth-child(3n+4) { --tc: var(--t-comms); }
+  .dash-head i { height: 4px; border-radius: 2px; background: var(--tc); }
+  .dash .who { width: 32px; height: 32px; border-radius: 50%; background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--line-2); }
+  .dash b { height: 28px; border-radius: 8px; border: 1px dashed var(--line-2); }
+  .dash b.w { border: 1.5px solid var(--tc); }
+  .dash b.d { border: 0; background: var(--tc); }
+  .dash figcaption { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 6px; font: 400 12px/1.4 var(--mono); color: var(--muted); }
+  .dash .lg { display: inline-flex; align-items: center; gap: 8px; }
+  .dash .lg::before { content: ""; width: 14px; height: 14px; border-radius: 4px; }
+  .dash .lg.w::before { border: 1.5px solid var(--dim); }
+  .dash .lg.d::before { background: var(--dim); }
+  .ticket ul { padding-top: 26px; }
+
+  @media (max-width: 1000px) {
+    .ends { grid-template-columns: 1fr; }
+    .gap { grid-template-columns: 1fr; }
+    .mcp { grid-template-columns: repeat(2, 1fr); }
+    .lead { grid-template-columns: 1fr; }
+    .dash { max-width: 520px; }
+  }
+  @media (max-width: 720px) {
+    .ask-sec { padding-top: 64px; }
+    .picks.static { justify-content: flex-start; }
+    .mcp, .tasks { grid-template-columns: 1fr; }
+    .gap { padding: 26px 0; }
+    .gap li, .tasks .td { font-size: 16px; }
+    .private { grid-template-columns: 1fr; padding: 20px; }
+    .dash { padding: 16px; }
+    .dash-row { grid-template-columns: 28px repeat(6, 1fr); gap: 6px; }
+    .dash .who { width: 28px; height: 28px; }
+  }
+</style>
+<!-- analytics: tools/build-landing.py renders templates/_partials/analytics here, as the other nexttick.it pages do — edit those, not this block -->
+<script>
+  partytown = {
+    lib: "/~partytown/",
+    forward: ["dataLayer.push", "gtag"],
+  };
+</script>
+<script>
+  /* Partytown 0.14.5 - MIT QwikDev */
+!function(){const t=(t,e,r)=>{var n;if(void 0===(r=globalThis)._pttt){r._pttt=null;try{r._pttt=(null===(n=r.trustedTypes)||void 0===n?void 0:n.createPolicy("partytown",{createHTML:t=>t,createScript:t=>t,createScriptURL:t=>t}))||null}catch(t){}}return r._pttt?r._pttt[t](e):e},e={preserveBehavior:!1},r=t=>{if("string"==typeof t)return[t,e];const[r,n=e]=t;return[r,{...e,...n}]},n=Object.freeze((t=>{const e=new Set;let r=[];do{Object.getOwnPropertyNames(r).forEach((t=>{"function"==typeof r[t]&&e.add(t)}))}while((r=Object.getPrototypeOf(r))!==Object.prototype);return Array.from(e)})());!function(e,o,i,a,c,l,s,p,d,u,y=e,f){function h(){f||(f=1,"/"==(s=(l.lib||"/~partytown/")+(l.debug?"debug/":""))[0]&&(d=o.querySelectorAll('script[type="text/partytown"]'),a!=e&&function(){try{return!!a.dispatchEvent}catch(t){return!1}}()?a.dispatchEvent(new CustomEvent("pt1",{detail:e})):(0!=(null==l?void 0:l.fallbackTimeout)&&(p=setTimeout(w,(null==l?void 0:l.fallbackTimeout)||1e4),o.addEventListener("pt0",m)),c?v(1):i.serviceWorker?i.serviceWorker.register(t("createScriptURL",s+(l.swPath||"partytown-sw.js")),{scope:s}).then((function(t){t?t.active?v():t.installing&&t.installing.addEventListener("statechange",(function(t){"activated"==t.target.state&&v()})):w()}),(function(t){console.error(t),w()})):w())))}function v(r){u=o.createElement(r?"script":"iframe"),e._pttab=Date.now(),r||(u.style.display="block",u.style.width="0",u.style.height="0",u.style.border="0",u.style.visibility="hidden",u.setAttribute("aria-hidden",!0)),u.src=r?t("createScriptURL",s+"partytown-atomics.js?v=0.14.5"):s+"partytown-sandbox-sw.html?"+e._pttab,o.querySelector(l.sandboxParent||"body").appendChild(u)}function w(t,n){for(m(),a==e&&(l.forward||[]).map((function(t){const[n]=r(t);delete e[n.split(".")[0]]})),d=o.querySelectorAll('script[type="text/partytown"]'),t=0;t<d.length;t++)b(d[t]);"undefined"!=typeof MutationObserver&&new MutationObserver((function(t){t.map((function(t){for(var e=0;e<t.addedNodes.length;e++){var r=t.addedNodes[e];1==r.nodeType&&("SCRIPT"==r.nodeName&&"text/partytown"==r.type?b(r):r.querySelectorAll&&r.querySelectorAll('script[type="text/partytown"]').forEach(b))}}))})).observe(o.documentElement,{childList:!0,subtree:!0}),u&&u.parentNode.removeChild(u)}function b(e,r){r=o.createElement("script"),e.src?r.src=t("createScriptURL",e.src):r.innerHTML=t("createHTML",e.innerHTML),r.nonce=l.nonce,e.type+="-x",o.head.appendChild(r)}function m(){clearTimeout(p)}l=e.partytown||{},a==e&&(l.forward||[]).map((function(t){const[o,{preserveBehavior:i}]=r(t);y=e,o.split(".").map((function(t,r,o){var a;y=y[o[r]]=r+1<o.length?y[o[r]]||(a=o[r+1],n.includes(a)?[]:{}):(()=>{let t=null;if(i){const{methodOrProperty:r,thisObject:n}=((t,e)=>{let r=t;for(let t=0;t<e.length-1;t+=1)r=r[e[t]];return{thisObject:r,methodOrProperty:e.length>0?r[e[e.length-1]]:void 0}})(e,o);"function"==typeof r&&(t=(...t)=>r.apply(n,...t))}return"push"==o[r]&&Array.isArray(y)&&y.map((function(t){(e._ptf=e._ptf||[]).push(o,[t])})),function(){let r;return t&&(r=t(arguments)),(e._ptf=e._ptf||[]).push(o,arguments),r}})()}))})),"complete"==o.readyState?h():(e.addEventListener("DOMContentLoaded",h),e.addEventListener("load",h))}(window,document,navigator,top,window.crossOriginIsolated)}();</script>
+<!-- Google Tag Manager — runs in the Partytown worker (see partytown.html) -->
+<script type="text/plain" data-consent="analytics" data-type="text/partytown">
+  (function (w, d, s, l, i) {
+    w[l] = w[l] || [];
+    w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    var f = d.getElementsByTagName(s)[0],
+      j = d.createElement(s),
+      dl = l != "dataLayer" ? "&l=" + l : "";
+    j.async = true;
+    j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+    f.parentNode.insertBefore(j, f);
+  })(window, document, "script", "dataLayer", "GTM-M74P6CSD");
+</script>
+<!-- End Google Tag Manager -->
+<script type="text/plain" data-consent="analytics" data-type="text/javascript">
+  (function (c, l, a, r, i, t, y) {
+    c[a] =
+      c[a] ||
+      function () {
+        (c[a].q = c[a].q || []).push(arguments);
+      };
+    t = l.createElement(r);
+    t.async = 1;
+    t.src = "https://www.clarity.ms/tag/" + i;
+    y = l.getElementsByTagName(r)[0];
+    y.parentNode.insertBefore(t, y);
+  })(window, document, "clarity", "script", "x5houryvs2");
+</script>
+<!-- Google tag (gtag.js) — runs in the Partytown worker (see partytown.html) -->
+<script   type="text/plain" data-consent="analytics" data-type="text/partytown"
+  src="https://www.googletagmanager.com/gtag/js?id=G-1TYEB7YFP5"
+></script>
+<script type="text/plain" data-consent="analytics" data-type="text/partytown">
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", "G-1TYEB7YFP5");
+</script>
+<!-- Meta Pixel Code -->
+<script type="text/plain" data-consent="analytics">
+  !(function (f, b, e, v, n, t, s) {
+    if (f.fbq) return;
+    n = f.fbq = function () {
+      n.callMethod
+        ? n.callMethod.apply(n, arguments)
+        : n.queue.push(arguments);
+    };
+    if (!f._fbq) f._fbq = n;
+    n.push = n;
+    n.loaded = !0;
+    n.version = "2.0";
+    n.queue = [];
+    t = b.createElement(e);
+    t.async = !0;
+    t.src = v;
+    s = b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t, s);
+  })(
+    window,
+    document,
+    "script",
+    "https://connect.facebook.net/en_US/fbevents.js",
+  );
+  fbq("init", "1543537094181571");
+  fbq("track", "PageView");
+</script>
+<!-- End Meta Pixel Code -->
+<script src="/assets/nt-consent.js?v=1" defer></script>
+<!-- /analytics -->
+</head>
+<body>
+<header class="top">
+  <img src="/assets/nexttick-logo-color.svg" alt="nexttick" width="26" height="26">
+  <nav><a href="#shift">What changed</a><a href="#ask-sec">Ask</a><a href="#lead">For team leads</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme" title="Light / dark theme"><svg class="tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"></path></svg><svg class="tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></button><nav class="lang-switch" aria-label="Language"><a class="ls-opt" data-loc="uk" hreflang="uk" href="/business/uk.html">UK</a><a class="ls-opt" data-loc="en" hreflang="en" href="/business/en.html">EN</a><a class="ls-opt" data-loc="ru" hreflang="ru" href="/business/ru.html">RU</a></nav><a class="member" href="/en.html">For engineers</a><a class="join" href="#join">Let's talk</a></nav>
+</header>
+
+<section class="hero" id="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <a class="member-m" href="/en.html">For engineers</a>
+      <h1>Agents write the code now. <em>Your team needs to be good at everything else.</em></h1>
+      <p class="lede">NextTick is a guild of engineers. Short videos on working with AI, architecture and communication, with an assignment for each — on your real work project. <strong>About 2 hours a week per person.</strong> You see who has done what, and you stop explaining the same thing to each person.</p>
+      <div class="actions">
+        <a class="join" href="https://t.me/next_tick_care_bot" target="_blank" rel="noopener">Talk to us about your team</a>
+        <button class="ghost" type="button" id="watch">Watch the intro</button>
+      </div>
+      <p class="lang-note" id="lang-note">Guild materials are available in Russian</p>
+    </div>
+    <div class="video" id="video" role="button" tabindex="0" data-embed="https://www.youtube-nocookie.com/embed/8NLHnUzp_co?autoplay=1&rel=0">
+      <span class="sr-only">Watch:</span>
+      <span class="play"></span>
+      <span class="cap"><span>What is the NextTick guild</span><span>intro</span></span>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="sec" id="shift">
+    <h2>Agents are taking over <em>the middle of the job.</em></h2>
+    <p class="sec-lede">The core of an engineer's job used to be this: take a well-defined task and write the code. Now an agent does that, and does it fast. The engineer is left with the two ends of that work.</p>
+    <div class="ends">
+      <div class="end" data-track="arch">
+        <h3>Platform</h3>
+        <p>Build a system where people and agents change code quickly without breaking anything: module boundaries, tests, rules, decisions written down.</p>
+        <div class="tr"><span data-track="arch">Architecture</span><span data-track="agents">Agents</span></div>
+      </div>
+      <div class="mid"><b>well-defined task → code</b><span>agents do this now</span></div>
+      <div class="end" data-track="comms">
+        <h3>Forward-deployed engineer</h3>
+        <p>An engineer who works from the problem, not from a ticket. They go to the people who need the result — the client, the business, the team next door — find out what is actually needed, and take the solution all the way to production. The term was coined at Palantir; today OpenAI and Anthropic have such roles.</p>
+        <div class="tr"><span data-track="comms">Communication</span><span data-track="agents">Agents</span></div>
+      </div>
+    </div>
+    <p class="sec-tail">In a product team the result is for the business; in outsourcing and staff augmentation it's for the client — but the work is the same. A team of ten can't be split into two camps: the same engineer designs a module in the morning and in the evening finds out what the client actually meant. Everyone needs both ends. And neither works without AI.</p>
+  </section>
+
+  <section class="sec" id="gaps">
+    <h2>What your team <em>is missing.</em></h2>
+    <p class="sec-lede">The platform end needs architecture, the forward-deployed end needs communication, and both need to know how to work with AI. Those are the guild's three tracks.</p>
+    <div class="gaps">
+      <article class="gap" data-track="agents">
+        <div>
+          <h3>Everyone uses AI their own way</h3>
+          <p class="in-guild"><b>In the guild:</b> a video on working with agents every week, and an assignment to apply it on the team's own project.</p>
+        </div>
+        <ul>
+          <li>Everyone has their own tools and tricks. A good approach one engineer finds stays invisible to the rest, and the result depends on who picked up the task.</li>
+          <li>Code gets written faster, but review is as slow as ever. Senior engineers spend whole days on huge PRs nobody can honestly read.</li>
+          <li>Money goes on subscriptions and tokens with no idea of what pays off.</li>
+          <li>Secrets and client data end up in prompts. Third-party MCP servers from GitHub get access to the repository. Code nobody on the team understands lands in the main branch. And you are the one responsible.</li>
+          <li>It's unclear how AI changes timelines, so there's nothing to base sprint planning on.</li>
+        </ul>
+      </article>
+      <article class="gap" data-track="arch">
+        <div>
+          <h3>The architecture just happens</h3>
+          <p class="in-guild"><b>In the guild:</b> a video on architecture every week, and a monthly meeting you can bring your own system to.</p>
+        </div>
+        <ul>
+          <li>With AI it's cheap to start and expensive to continue. For the first weeks the team speeds up, then every change touches half the code and the speed is gone. From the outside it looks like “the team slowed down”, and the reason is hard to name.</li>
+          <li>The agent repeats what it sees in the code and spreads a mess faster than a person would. Architecture is now also the context the agent works in.</li>
+          <li>Decisions live in people's heads. Neither a new hire nor the agent knows why things are done this way.</li>
+          <li>Without boundaries between modules the work can't be split up: people and agents get in each other's way in the same code.</li>
+        </ul>
+      </article>
+      <article class="gap" data-track="comms">
+        <div>
+          <h3>Engineers have to agree on things more often than before</h3>
+          <p class="in-guild"><b>In the guild:</b> a video on communication every week, and a monthly meeting on communication and AI where people bring their own cases.</p>
+        </div>
+        <ul>
+          <li>To move fast, engineers have to agree on things an order of magnitude more often: with the client, with the business, with the team next door.</li>
+          <li>The agent does exactly what the task says. An unclear point used to surface mid-development: someone came over and asked. Now the agent quietly fills the gap, and an hour later the wrong thing is ready.</li>
+          <li>A mistake in a conversation with the team next door costs no less than one with the client. Someone changed an API contract without warning — the integration broke.</li>
+          <li>How much time do you spend explaining to engineers how to talk to the client and to each other? And how many questions never got asked and were settled by guesswork?</li>
+          <li>Every conversation goes through the lead, and the team's speed is capped by the lead's calendar.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="ask-sec" id="ask-sec">
+    <h2>No more explaining the same thing <em>to each person.</em></h2>
+    <p class="sec-lede">The guild has videos, meeting recordings and digests of the chat where Illya replies more than a thousand times a month. Many of your team's questions have been asked there already. Instead of an hour on a call, you send a link to the right moment in a recording. The team watches the same thing and gets a shared vocabulary.</p>
+    <div class="ask-box">
+      <form class="ask" id="ask">
+        <input id="q" name="q" autocomplete="off" placeholder="Ask a question your team keeps asking" aria-label="Question for the guild">
+        <button type="submit" id="send" aria-label="Ask"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5"></path></svg></button>
+      </form>
+      <div class="hint" id="hint"></div>
+      <div id="limit"></div>
+    </div>
+    <div class="picks-wrap">
+      <p class="picks-h" id="picks-h">Already asked in the guild:</p>
+      <div class="picks static" id="picks" role="group" aria-labelledby="picks-h"></div>
+    </div>
+    <div class="ask-box"><article class="answer" id="answer" hidden aria-live="polite"></article></div>
+  </section>
+
+  <section class="sec" id="mcp">
+    <h2>The guild in Claude, ChatGPT <em>and Claude Code.</em></h2>
+    <p class="sec-lede">An engineer connects the guild to their AI assistant. When they ask the agent how to solve a task, the agent searches the guild's videos and chat digests and links to the exact second in the recording where it's discussed.</p>
+    <div class="mcp">
+      <div class="fmt"><h3>Claude</h3><p>A connector in the settings: the guild server's address and a Telegram sign-in.</p></div>
+      <div class="fmt"><h3>ChatGPT</h3><p>A connector in developer mode: the same address and a Telegram sign-in.</p></div>
+      <div class="fmt"><h3>Claude Code</h3><p>One command in the terminal, then a Telegram sign-in.</p></div>
+    </div>
+    <div class="private">
+      <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="12" height="8" rx="2"></rect><path d="M7 9V6.5a3 3 0 0 1 6 0V9"></path></svg></span>
+      <div>
+        <h3>Your code stays with you</h3>
+        <p>The guild's server only reads the guild's materials: it receives the text of the query the agent wrote. It gets no files and has no access to the repository.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="tasks">
+    <h2>Assignments — <em>on your project.</em></h2>
+    <p class="sec-lede">Every video comes with an assignment, done on a real work project, not a training one. The result stays in your code and processes. Part of those two hours a week goes into work the team needs to do anyway. A few assignments from recent weeks:</p>
+    <p class="lang-note">Guild materials are available in Russian</p>
+    <ul class="tasks">
+      <li data-track="agents"><a href="https://web.nexttick.it/u/ea51389a-191a-4547-b2b6-6f7033b00f67" target="_blank" rel="noopener"><span class="tk"><span class="tn">Agents</span><span class="tt" lang="ru" data-i18n-skip>Ваши секреты уже у нас!</span></span><span class="td">Scan the project for keys and secrets, separate real findings from false positives, and decide how to prevent leaks from now on.</span></a></li>
+      <li data-track="agents"><a href="https://web.nexttick.it/u/a0dd6ef0-0942-44ad-b912-163f8a4bddc0" target="_blank" rel="noopener"><span class="tk"><span class="tn">Agents</span><span class="tt" lang="ru" data-i18n-skip>Модель угроз агента</span></span><span class="td">Make a table of everything the agent can do in the project: how each action can go wrong, what guards it, and how to check it.</span></a></li>
+      <li data-track="arch"><a href="https://web.nexttick.it/u/11da5034-5d15-4ce1-8dab-bce54b121226" target="_blank" rel="noopener"><span class="tk"><span class="tn">Architecture</span><span class="tt" lang="ru" data-i18n-skip>Архитектурный риск, premortem, оценка последствий</span></span><span class="td">Take a change that's in progress, find 3–5 reasons it could fail in production, and decide what to handle yourself and what to raise with the team lead or architect.</span></a></li>
+      <li data-track="arch"><a href="https://web.nexttick.it/u/0075df70-da59-4d63-ad57-d2153c9b8b09" target="_blank" rel="noopener"><span class="tk"><span class="tn">Architecture</span><span class="tt" lang="ru" data-i18n-skip>Как запретить агенту тащить бизнес-логику в компоненты</span></span><span class="td">Lock down the UI layer with linter rules and test them with a provocative prompt: which rules the agent tries to violate and what the checks catch.</span></a></li>
+      <li data-track="comms"><a href="https://web.nexttick.it/u/b6586f76-d97e-4dc7-8317-b4cd40222f8c" target="_blank" rel="noopener"><span class="tk"><span class="tn">Communication</span><span class="tt" lang="ru" data-i18n-skip>Первый час после твоего косяка</span></span><span class="td">Write a message about your own screw-up in four lines: what happened, who it affected and what's still unknown, what's already been done, when to expect the next update.</span></a></li>
+      <li data-track="comms"><a href="https://web.nexttick.it/u/6bb4e34c-aa6d-46f7-b456-81c6a2da293c" target="_blank" rel="noopener"><span class="tk"><span class="tn">Communication</span><span class="tt" lang="ru" data-i18n-skip>Где заканчивается твой тикет</span></span><span class="td">Ask your manager when a task counts as done, writing down your own guess first, and go through a case where different ideas of “done” led to a conflict.</span></a></li>
+    </ul>
+    <div class="after" id="signals">
+      <div class="after-head">
+        <h3>From the outside it looks like this</h3>
+        <ul class="seen">
+          <li>An engineer brings a refactoring proposal they can defend to the business.</li>
+          <li>Gives an estimate split into what they are sure of and what they are not.</li>
+          <li>Takes a task and can explain why they did it this way.</li>
+        </ul>
+        <p class="feed-cap">Here is how guild members put it:</p>
+      </div>
+      <ul class="signals"></ul>
+    </div>
+  </section>
+
+  <section class="sec" id="lead">
+    <div class="lead">
+      <div>
+        <h2>You see <em>who has done what.</em></h2>
+        <ul class="sees">
+          <li>Who watched which videos and submitted which assignments.</li>
+          <li>Which topics the team has covered and which it hasn't.</li>
+        </ul>
+        <p class="unseen"><b>You don't see what's written in assignments, chat messages or questions to the bot.</b> In assignments engineers write about the project's real problems, and in the chat they ask about anything, and that stays private. Engineers know this rule from day one.</p>
+      </div>
+      <figure class="dash" aria-hidden="true">
+        <div class="dash-t">Team · latest episodes</div>
+        <div class="dash-row dash-head"><span></span><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="dash-row"><span class="who"></span><b class="d"></b><b class="d"></b><b class="w"></b><b class="d"></b><b class="d"></b><b class="w"></b></div>
+        <div class="dash-row"><span class="who"></span><b class="w"></b><b class="d"></b><b class="d"></b><b class="w"></b><b></b><b></b></div>
+        <div class="dash-row"><span class="who"></span><b class="d"></b><b class="w"></b><b class="d"></b><b class="d"></b><b class="w"></b><b class="d"></b></div>
+        <div class="dash-row"><span class="who"></span><b></b><b class="w"></b><b></b><b class="w"></b><b class="w"></b><b></b></div>
+        <div class="dash-row"><span class="who"></span><b class="d"></b><b class="d"></b><b class="d"></b><b class="w"></b><b class="d"></b><b class="w"></b></div>
+        <figcaption><span class="lg w">watched</span><span class="lg d">submitted</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="onboarding">
+    <h2>A new hire starts with <em>what the team already knows.</em></h2>
+    <p class="sec-lede">Put together a collection of guild materials for new hires: how you work with agents, which architecture decisions matter to you, how you talk to clients. From the first week the newcomer shares the team's vocabulary.</p>
+  </section>
+
+  <section class="sec" id="formats">
+    <h2>Around the videos — <em>real people.</em></h2>
+    <p class="sec-lede">If there's no strong senior at work you can go to with a question, you'll find one in the guild.</p>
+    <div class="formats">
+      <div class="fmt"><h3>Private chat</h3><p>Illya, masters and experienced engineers. Workshops by track and a separate place for “dumb questions”.</p><span class="when">Illya replies 1000+ times a month</span></div>
+      <div class="fmt"><h3>Online meetings</h3><p>One on architecture, the other on communication and AI. Bring your own work case for review, or listen to other people's cases being worked through.</p><span class="when">2 meetings a month · recorded</span></div>
+      <div class="fmt"><h3>Chat digest</h3><p>A summary and the key conversations — no need to read the whole chat. Discussions can be browsed by topic.</p><span class="when">the value of the chat without hours of reading</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="experts">
+    <h2>Who runs <em>the guild.</em></h2>
+    <p class="sec-lede">Practitioners who work with agents, architecture and teams every day.</p>
+    <div class="experts" id="experts-grid"></div>
+  </section>
+
+  <section class="cta" id="join">
+    <div class="pitch">
+      <h2>Tell us <em>about your team.</em></h2>
+      <p>Message us on Telegram: how many people are on the team, what it works on and what it's missing. We'll suggest how to bring the guild in.</p>
+    </div>
+    <div class="ticket">
+      <ul>
+        <li><span>3 videos a week and assignments<small>on your real work project</small></span></li>
+        <li><span>The full archive and the TypeScript course<small>and everything released later</small></span></li>
+        <li><span>Private chat and 2 online meetings a month<small>every meeting is recorded</small></span></li>
+        <li><span>The guild in Claude, ChatGPT and Claude Code</span></li>
+        <li class="hl"><span>Report for the team lead<small>who watched and submitted what</small></span></li>
+        <li class="hl"><span>Onboarding collections</span></li>
+        <li class="hl"><span>Contract and payment by invoice<small>if someone leaves, their seat goes to someone else</small></span></li>
+      </ul>
+      <div class="buy"><a class="join" href="https://t.me/next_tick_care_bot" target="_blank" rel="noopener">Talk to us about your team</a><small>Telegram · @next_tick_care_bot</small></div>
+    </div>
+  </section>
+
+  <footer><span>nexttick — guild of engineers</span><span><a href="/en.html">For engineers</a><a href="/offer/en.html">Offer</a><a href="/privacy/en.html">Privacy Policy</a><a href="/consent/en.html">Data Consent</a><a href="#" data-nt-consent-open>Cookies</a></span></footer>
+</main>
+
+<!-- attribution: tools/build-landing.py renders templates/_partials/analytics/attribution.html here -->
+<script src="/assets/nt-attribution.js?v=1"></script>
+<!-- /attribution -->
+
+<script>
+  // app.js shows these ready-made questions (ids of guildmaster's /featured) under the prompt, and names the
+  // #join links after this page's CTA button
+  window.PAGE = {
+    featured: ["ai-code-review-needed", "before-refactoring", "estimate-doubled", "agent-setup-mess", "when-adr", "not-my-zone",
+      "ai-review-fatigue", "docs-human-or-agent", "sync-vs-async", "sell-ai-to-team", "drop-code-review", "sell-tech-debt"],
+    joinFrom: "#join .buy .join",
+  };
+  const V = {"landing/i18n.uk.js": "53753c22ba", "landing/i18n.en.js": "07f4844e89", "business/i18n.uk.js": "6fdfbed080", "business/i18n.en.js": "4340f1484a", "landing/guild-api.js": "c3a079acbc", "landing/app.js": "651995aaf5"};
+  // translations → API → page, executed in this order without blocking the parser
+  for (const src of [...(LANG === "ru" ? [] : [`landing/i18n.${LANG}.js`, `business/i18n.${LANG}.js`]), "landing/guild-api.js", "landing/app.js"])
+    document.body.append(Object.assign(document.createElement("script"), { src: "/" + src + "?v=" + V[src], async: false }));
+</script>
+</body>
+</html>
